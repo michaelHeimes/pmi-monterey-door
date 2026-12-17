@@ -1,0 +1,231 @@
+@use "sass:math";
+
+// Lightweight Foundation XY Grid-inspired layout for Underscores.
+// Standalone: no Foundation dependency, mixins, JavaScript, or other helpers.
+// Uses Flexbox to preserve Foundation's .grid-x / .cell sizing behavior.
+
+$grid-columns: 12 !default;
+$grid-container-width: 1200px !default;
+$grid-gutter-small: 20px !default;
+$grid-gutter-medium: 30px !default;
+
+// Adjust to match your projects. Foundation's default medium/large are 640/1024px.
+$grid-breakpoints: (
+    small: 0,
+    medium: 640px,
+    large: 1024px,
+    xlarge: 1200px,
+    xxlarge: 1440px
+) !default;
+
+// Widths are border-box so padding gutters never increase column width.
+.grid-container,
+.grid-x,
+.grid-y,
+.cell {
+    box-sizing: border-box;
+}
+
+.grid-container {
+    width: 100%;
+    max-width: $grid-container-width;
+    margin-inline: auto;
+    padding-inline: $grid-gutter-small * .5;
+
+    @media (min-width: 640px) {
+        padding-inline: $grid-gutter-medium * .5;
+    }
+
+    &.fluid {
+        max-width: none;
+    }
+
+    &.full {
+        max-width: none;
+        padding-inline: 0;
+    }
+}
+
+.grid-x {
+    display: flex;
+    flex-flow: row wrap;
+
+    > .cell {
+        flex: 0 0 auto;
+        width: 100%;
+        min-width: 0;
+    }
+
+    // Unprefixed and small classes apply at every viewport width.
+    // Responsive variants are generated below.
+    > .cell.auto,
+    > .cell.small-auto {
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+    }
+
+    > .cell.shrink,
+    > .cell.small-shrink {
+        flex: 0 0 auto;
+        width: auto;
+    }
+}
+
+// Optional vertical flex layout (height sizing depends on parent height).
+.grid-y {
+    display: flex;
+    flex-flow: column nowrap;
+
+    > .cell {
+        min-height: 0;
+    }
+}
+
+// Foundation-like margin gutters: negative row margins, positive cell margins.
+// Column widths are reduced to make room for the margins.
+.grid-x.grid-margin-x {
+    --grid-gutter-x: #{$grid-gutter-small};
+    margin-inline: calc(var(--grid-gutter-x) / -2);
+
+    @media (min-width: 640px) {
+        --grid-gutter-x: #{$grid-gutter-medium};
+    }
+
+    > .cell {
+        margin-inline: calc(var(--grid-gutter-x) / 2);
+        width: calc(100% - var(--grid-gutter-x));
+    }
+
+    > .cell.auto,
+    > .cell.small-auto {
+        width: auto;
+    }
+
+    > .cell.shrink,
+    > .cell.small-shrink {
+        width: auto;
+    }
+}
+
+// Padding gutters: convenient for nested grids; widths remain percentages.
+.grid-x.grid-padding-x {
+    --grid-padding-x: #{$grid-gutter-small};
+    margin-inline: calc(var(--grid-padding-x) / -2);
+
+    @media (min-width: 640px) {
+        --grid-padding-x: #{$grid-gutter-medium};
+    }
+
+    > .cell {
+        padding-inline: calc(var(--grid-padding-x) / 2);
+    }
+}
+
+.grid-margin-y {
+    --grid-gutter-y: #{$grid-gutter-small};
+    margin-bottom: calc(var(--grid-gutter-y) * -1);
+
+    @media (min-width: 640px) {
+        --grid-gutter-y: #{$grid-gutter-medium};
+    }
+
+    > .cell {
+        margin-bottom: var(--grid-gutter-y);
+    }
+}
+
+.grid-padding-y {
+    --grid-padding-y: #{$grid-gutter-small};
+
+    @media (min-width: 640px) {
+        --grid-padding-y: #{$grid-gutter-medium};
+    }
+
+    > .cell {
+        padding-block: calc(var(--grid-padding-y) / 2);
+    }
+}
+
+// Responsive column widths, auto/shrink sizing, and offsets.
+// Examples: .cell.auto, .cell.shrink, .cell.medium-auto, .cell.large-shrink.
+// Auto grows into available space; shrink fits its content.
+// Only targets direct cells of .grid-x.
+@each $name, $min-width in $grid-breakpoints {
+    @if $min-width == 0 {
+        @for $i from 1 through $grid-columns {
+            .grid-x > .cell.#{$name}-#{$i} {
+                flex: 0 0 auto;
+                width: percentage(math.div($i, $grid-columns));
+            }
+
+            .grid-x.grid-margin-x > .cell.#{$name}-#{$i} {
+                width: calc(#{percentage(math.div($i, $grid-columns))} - var(--grid-gutter-x));
+            }
+        }
+
+        @for $i from 0 through ($grid-columns - 1) {
+            .grid-x > .cell.#{$name}-offset-#{$i} {
+                margin-left: percentage(math.div($i, $grid-columns));
+            }
+        }
+    } @else {
+        @media (min-width: $min-width) {
+            @for $i from 1 through $grid-columns {
+                .grid-x > .cell.#{$name}-#{$i} {
+                    flex: 0 0 auto;
+                    width: percentage(math.div($i, $grid-columns));
+                }
+
+                .grid-x.grid-margin-x > .cell.#{$name}-#{$i} {
+                    width: calc(#{percentage(math.div($i, $grid-columns))} - var(--grid-gutter-x));
+                }
+            }
+
+            .grid-x > .cell.#{$name}-auto {
+                flex: 1 1 0;
+                width: auto;
+                min-width: 0;
+            }
+
+            .grid-x > .cell.#{$name}-shrink {
+                flex: 0 0 auto;
+                width: auto;
+            }
+
+            .grid-x.grid-margin-x > .cell.#{$name}-auto,
+            .grid-x.grid-margin-x > .cell.#{$name}-shrink {
+                width: auto;
+            }
+
+            @for $i from 0 through ($grid-columns - 1) {
+                .grid-x > .cell.#{$name}-offset-#{$i} {
+                    margin-left: percentage(math.div($i, $grid-columns));
+                }
+            }
+        }
+    }
+}
+
+// Common Foundation alignment classes for flex rows.
+.grid-x,
+.grid-y {
+    &.align-left { justify-content: flex-start; }
+    &.align-right { justify-content: flex-end; }
+    &.align-center { justify-content: center; }
+    &.align-justify { justify-content: space-between; }
+    &.align-spaced { justify-content: space-around; }
+    &.align-top { align-items: flex-start; }
+    &.align-bottom { align-items: flex-end; }
+    &.align-middle { align-items: center; }
+    &.align-stretch { align-items: stretch; }
+}
+
+// Per-cell cross-axis alignment.
+.grid-x > .cell,
+.grid-y > .cell {
+    &.align-self-top { align-self: flex-start; }
+    &.align-self-bottom { align-self: flex-end; }
+    &.align-self-middle { align-self: center; }
+    &.align-self-stretch { align-self: stretch; }
+}

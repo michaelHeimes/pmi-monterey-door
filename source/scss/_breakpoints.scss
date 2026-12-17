@@ -1,0 +1,75 @@
+// Foundation-style breakpoint mixins, without Foundation dependency.
+@use "sass:list";
+@use "sass:map";
+@use "sass:meta";
+
+$breakpoints: (
+    small: 0,
+    medium: 640px,
+    large: 1024px,
+    xlarge: 1200px,
+    xxlarge: 1440px
+) !default;
+
+@function breakpoint-width($name) {
+    @if meta.type-of($name) == 'number' {
+        @return $name;
+    }
+    @if map.has-key($breakpoints, $name) {
+        @return map.get($breakpoints, $name);
+    }
+    @error 'Unknown breakpoint `#{$name}`.';
+}
+
+@function next-breakpoint($name) {
+    $names: map.keys($breakpoints);
+    $index: list.index($names, $name);
+    @if not $index { @error 'Unknown breakpoint `#{$name}`.'; }
+    @if $index == list.length($names) { @return null; }
+    @return map.get($breakpoints, list.nth($names, $index + 1));
+}
+
+// Accepts: medium, medium up, medium down, medium only, 900px.
+// 'medium down' includes medium: below the next (large) breakpoint.
+@mixin breakpoint($query) {
+    $parts: if(meta.type-of($query) == 'list', $query, ($query,));
+    $name: list.nth($parts, 1);
+    $direction: if(list.length($parts) > 1, list.nth($parts, 2), up);
+    $min: breakpoint-width($name);
+
+    @if $direction == up {
+        @if $min == 0 { @content; }
+        @else { @media (min-width: $min) { @content; } }
+    } @else if $direction == down or $direction == only {
+        $upper: null;
+        @if meta.type-of($name) == 'number' {
+            $upper: $name;
+        } @else {
+            $upper: next-breakpoint($name);
+        }
+        @if $direction == only and $min > 0 and $upper != null {
+            @media (min-width: $min) and (max-width: $upper - 0.02px) { @content; }
+        } @else if $direction == only and $min > 0 {
+            @media (min-width: $min) { @content; }
+        } @else if $upper != null {
+            @media (max-width: $upper - 0.02px) { @content; }
+        } @else {
+            @content;
+        }
+    } @else {
+        @error 'Unsupported breakpoint direction `#{$direction}`.';
+    }
+}
+
+// Explicit upper boundary, exclusive: breakpoint-down(medium) = below 640px.
+@mixin breakpoint-down($name) {
+    $width: breakpoint-width($name);
+    @if $width == 0 { @error 'No viewport exists below the small breakpoint.'; }
+    @media (max-width: $width - 0.02px) { @content; }
+}
+
+@mixin breakpoint-between($min, $max) {
+    @include breakpoint($min) {
+        @include breakpoint-down($max) { @content; }
+    }
+}
