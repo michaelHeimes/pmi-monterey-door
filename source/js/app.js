@@ -2,12 +2,13 @@
 
 // --- Third Party & Modules ---
 import 'what-input';
-import Swiper from 'swiper/bundle';
-import 'swiper/css/bundle';
 import { initNavigation } from './modules/navigation.js';
+import { initOffcanvas } from './modules/offcanvas.js';
+import { initHomeHeroSlider } from './modules/home-hero-slider.js';
 import emptyParentLinks from './modules/empty-parent-links.js';
 import hasScrolled from './modules/has-scrolled.js';
 import headerHeight from './modules/header-height.js';
+import { initDotsArrowSlider } from './modules/dots-arrow-slider.js';
 
 // ---------------------------------------------------------
 // 2. REGISTRATION & GLOBALS
@@ -24,8 +25,11 @@ import headerHeight from './modules/header-height.js';
 document.addEventListener('DOMContentLoaded', () => {
     'use strict';
         
+    initOffcanvas();
+    initNavigation();
+    initHomeHeroSlider();
     emptyParentLinks();
     hasScrolled();
     headerHeight();
-    initNavigation();
+    initDotsArrowSlider();
 });

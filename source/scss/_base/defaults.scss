@@ -1,0 +1,70 @@
+@use "./" as *;
+
+* {
+	box-sizing: border-box;
+	border: 0 solid;
+}
+*,
+::after,
+::before {
+	margin: 0;
+	padding: 0;
+}
+html {
+	scroll-behavior: smooth;
+}
+html {
+	font-size: 100%;
+	box-sizing: border-box;
+}
+body {
+	margin: 0;
+	padding: 0;
+	background: $c-off-white;
+	font-family: $font-family-body;
+	font-weight: normal;
+	font-size: 1.125rem;
+	line-height: 1.666;
+	color: $c-text-gray;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+	-webkit-appearance: none;
+	appearance: none;
+	color: inherit;
+}
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+	display: block;
+}
+img,
+video {
+	max-width: 100%;
+	height: auto;
+}
+a {
+	transition: all $transition;
+	text-decoration: none;
+	svg path {
+		transition: all $transition;
+	}
+}
+p {
+	&:last-child {
+		margin-bottom: 0;
+	}
+}
+main {
+	overflow-x: clip;
+	min-height: 100dvh;
+}

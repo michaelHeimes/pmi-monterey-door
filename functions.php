@@ -49,7 +49,10 @@ function pmi_monterey_door_setup() {
 	// This theme uses wp_nav_menu() in one location.
 	register_nav_menus(
 		array(
-			'menu-1' => esc_html__( 'Primary', 'pmi-monterey-door' ),
+			'menu-primary' => esc_html__( 'Primary', 'pmi-monterey-door' ),
+			'menu-footer-col-1' => esc_html__( 'Footer Column 1', 'pmi-monterey-door' ),
+			'menu-footer-col-2' => esc_html__( 'Footer Column 2', 'pmi-monterey-door' ),
+			'menu-footer-col-3' => esc_html__( 'Footer Column 3', 'pmi-monterey-door' ),
 		)
 	);
 
@@ -199,7 +202,7 @@ add_action('customize_preview_init', function() {
 
 	wp_enqueue_script(
 		'trailhead-customizer',
-		get_template_directory_uri() . '/dist/js/bundle.1.0.0.min.js',
+		get_template_directory_uri() . '/js/customizer.js',
 		['customize-preview'],
 		'1.0.0',
 		true
@@ -211,7 +214,7 @@ add_action('customize_preview_init', function() {
  */
 wp_enqueue_style(
 	 'pmi-google-fonts',
-	 'https://fonts.googleapis.com/css2?family=Encode+Sans+Expanded:wght@600;&display=swap',
+	 'https://fonts.googleapis.com/css2?family=Archivo:ital,wght@400;700&family=Encode+Sans+Expanded:wght@600;&display=swap',
 	 array(),
 	 null
  );
@@ -229,11 +232,6 @@ wp_enqueue_style(
  }
  add_filter( 'style_loader_tag', 'google_font_loader_tag_filter', 10, 2 );
 
-
-/**
- * Implement the Custom Header feature.
- */
-require get_template_directory() . '/inc/custom-header.php';
 
 /**
  * Custom template tags for this theme.
@@ -254,6 +252,15 @@ require get_template_directory() . '/inc/customizer.php';
  * Load Jetpack compatibility file.
  */
 if ( defined( 'JETPACK__VERSION' ) ) {
-	require get_template_directory() . '/inc/jetpack.php';
+	// require get_template_directory() . '/inc/jetpack.php';
 }
 
+/**
+ * Load Jetpack compatibility file.
+ */
+require get_template_directory() . '/inc/wp-cleanup.php';
+
+/**
+ * ACF Options
+ */
+require_once(get_template_directory().'/inc/acf-json.php');

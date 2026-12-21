@@ -1,22 +1,14 @@
 @use "sass:math";
+@use "breakpoints" as bp;
 
 // Lightweight Foundation XY Grid-inspired layout for Underscores.
 // Standalone: no Foundation dependency, mixins, JavaScript, or other helpers.
 // Uses Flexbox to preserve Foundation's .grid-x / .cell sizing behavior.
 
 $grid-columns: 12 !default;
-$grid-container-width: 1200px !default;
-$grid-gutter-small: 20px !default;
-$grid-gutter-medium: 30px !default;
-
-// Adjust to match your projects. Foundation's default medium/large are 640/1024px.
-$grid-breakpoints: (
-    small: 0,
-    medium: 640px,
-    large: 1024px,
-    xlarge: 1200px,
-    xxlarge: 1440px
-) !default;
+$grid-container-width: 1126px !default;
+$grid-gutter-small: 32px !default;
+$grid-gutter-medium: 32px !default;
 
 // Widths are border-box so padding gutters never increase column width.
 .grid-container,
@@ -33,7 +25,7 @@ $grid-breakpoints: (
     padding-inline: $grid-gutter-small * .5;
 
     @media (min-width: 640px) {
-        padding-inline: $grid-gutter-medium * .5;
+        padding-inline: 34px;
     }
 
     &.fluid {
@@ -151,7 +143,7 @@ $grid-breakpoints: (
 // Examples: .cell.auto, .cell.shrink, .cell.medium-auto, .cell.large-shrink.
 // Auto grows into available space; shrink fits its content.
 // Only targets direct cells of .grid-x.
-@each $name, $min-width in $grid-breakpoints {
+@each $name, $min-width in bp.$breakpoints {
     @if $min-width == 0 {
         @for $i from 1 through $grid-columns {
             .grid-x > .cell.#{$name}-#{$i} {

@@ -1,0 +1,43 @@
+@use "./" as *;
+
+h1,
+.h1,
+h2,
+.h2,
+h3,
+.h3,
+h4,
+.h4,
+h5,
+.h5,
+h6,
+.h6 {
+	font-weight: 600;
+	text-transform: uppercase;
+	font-family: $font-family-header;
+}
+
+h1,
+.h1 {
+	text-transform: none;
+}
+
+h2,
+.h2 {
+	font-size: clamp_calc(25.2, 36);
+	line-height: 1.25;	
+}
+
+.entry-content {
+	p,
+	.p,
+	ul,
+	ol {
+		color: $c-text-light-gray;
+		strong,
+		b {
+			font-weight: 400;
+			color: $c-burgundy;
+		}
+	}
+}

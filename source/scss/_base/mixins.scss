@@ -1,0 +1,77 @@
+@use "sass:math";
+@use "sass:list";
+@use "sass:meta";
+
+// Remove the unit from a number.
+@function strip-unit($value) {
+	@if meta.type-of($value) != "number" {
+		@error "strip-unit() expects a number.";
+	}
+
+	@return math.div($value, $value * 0 + 1);
+}
+
+// Convert pixels to rem.
+// Supports individual values and space-separated lists.
+@function rem-calc($px-value, $base: 16px) {
+	@if meta.type-of($px-value) == "list" {
+		$rem-values: ();
+
+		@each $value in $px-value {
+			$rem-values: list.append(
+				$rem-values,
+				rem-calc($value, $base),
+				list.separator($px-value)
+			);
+		}
+
+		@return $rem-values;
+	}
+
+	@if $px-value == 0 {
+		@return 0;
+	}
+
+	@return math.div(
+		strip-unit($px-value),
+		strip-unit($base)
+	) * 1rem;
+}
+
+// Fluid scaling between two viewport widths.
+@function clamp_calc(
+	$min,
+	$max,
+	$min-viewport: 370px,
+	$max-viewport: 1600px
+) {
+	$min-px: strip-unit($min);
+	$max-px: strip-unit($max);
+	$min-vp: strip-unit($min-viewport);
+	$max-vp: strip-unit($max-viewport);
+
+	@if $max-vp <= $min-vp {
+		@error "Maximum viewport must be greater than minimum viewport.";
+	}
+
+	// Calculate the fluid slope in vw.
+	$slope: math.div(
+		($max-px - $min-px) * 100,
+		($max-vp - $min-vp)
+	);
+
+	// Calculate the intercept in rem.
+	$intercept: math.div(
+		$min-px - math.div($slope * $min-vp, 100),
+		16
+	);
+
+	$lower: rem-calc(math.min($min-px, $max-px));
+	$upper: rem-calc(math.max($min-px, $max-px));
+
+	@return clamp(
+		#{$lower},
+		calc(#{$intercept}rem + #{$slope}vw),
+		#{$upper}
+	);
+}

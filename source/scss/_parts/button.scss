@@ -1,0 +1,29 @@
+@use "../_base" as *;
+
+.button {
+	border: 1px solid $c-burgundy;
+	padding: 0.6672em 1.326em;
+}
+a.cta {
+	line-height: 1.2777;
+	font-weight: 600;
+	font-family: $font-family-header;
+	color: $c-burgundy;
+	&.button:not(.bg-transparent) {
+		background-color: $c-off-white;
+	}
+	&:not(.button) {
+		span {
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: .2em;
+		}	
+		svg, 
+		img {
+			margin-right: 12px;
+		}
+	}
+}
+.ctas {
+	gap: rem-calc(32) rem-calc(16);
+}

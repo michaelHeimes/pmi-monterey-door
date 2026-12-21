@@ -14,6 +14,11 @@
  * See: https://jetpack.com/support/responsive-videos/
  * See: https://jetpack.com/support/content-options/
  */
+
+if (! defined('ABSPATH')) {
+	 exit; // Exit if accessed directly.
+} 
+
 function pmi_monterey_door_jetpack_setup() {
 	// Add theme support for Infinite Scroll.
 	add_theme_support(

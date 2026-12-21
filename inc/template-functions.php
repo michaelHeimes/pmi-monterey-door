@@ -11,6 +11,11 @@
  * @param array $classes Classes for the body element.
  * @return array
  */
+ 
+if (! defined('ABSPATH')) {
+	 exit; // Exit if accessed directly.
+ }
+ 
 function pmi_monterey_door_body_classes( $classes ) {
 	// Adds a class of hfeed to non-singular pages.
 	if ( ! is_singular() ) {

@@ -6,6 +6,10 @@
  *
  * @package pmi-monterey-door
  */
+ 
+if (! defined('ABSPATH')) {
+	 exit; // Exit if accessed directly.
+ }
 
 if ( ! function_exists( 'pmi_monterey_door_posted_on' ) ) :
 	/**

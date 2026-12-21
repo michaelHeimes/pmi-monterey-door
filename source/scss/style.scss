@@ -1,7 +1,23 @@
-@use "breakpoints" as *;
+// vendor
+@use "../../node_modules/swiper/swiper.css";
+@use "../../node_modules/swiper/modules/effect-fade.css";
+@use "../../node_modules/swiper/modules/navigation.css";
+@use "../../node_modules/swiper/modules/pagination.css";
 
-@import "grid";
-@import "variables";
-@import "helpers";
-@import "typography";
-@import "header";
+// base
+@use "_base/reset";
+@use "_base/mixins";
+@use "_base/grid";
+@use "_base/visibility";
+@use "_base/helpers";
+@use "_base/defaults";
+@use "_base/typography";
+@use "_base/header";
+@use "_base/footer";
+@use "_base/offcanvas";
+
+// parts
+@use "_parts/button";
+
+// sections
+@use "_sections/banner-slider";

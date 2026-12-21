@@ -1,0 +1,76 @@
+/**
+ * Foundation-inspired responsive visibility utilities.
+ * Uses the shared breakpoint map from _breakpoints.scss.
+ *
+ * Classes generated for each breakpoint:
+ *   .show-for-medium       Visible at medium and above
+ *   .hide-for-medium       Hidden at medium and above
+ *   .show-for-medium-only  Visible only within medium
+ *   .hide-for-medium-only  Hidden only within medium
+ *
+ * Visibility is controlled solely by display: none so visible elements
+ * retain their natural display type (flex, grid, inline, etc.).
+ */
+@use "sass:map";
+@use "sass:list";
+@use "breakpoints" as bp;
+
+$visibility-breakpoints: bp.$breakpoints;
+$visibility-names: map.keys($visibility-breakpoints);
+
+@each $name, $width in $visibility-breakpoints {
+    $next-width: bp.next-breakpoint($name);
+
+    // Show at this breakpoint and wider; hide below it.
+    @if $width != 0 {
+        @include bp.breakpoint-down($name) {
+            .show-for-#{$name} {
+                display: none !important;
+            }
+        }
+    }
+
+    // Hide at this breakpoint and wider.
+    @include bp.breakpoint($name) {
+        .hide-for-#{$name} {
+            display: none !important;
+        }
+    }
+
+    // Show only at this breakpoint: hide below and above the range.
+    @if $width != 0 {
+        @include bp.breakpoint-down($name) {
+            .show-for-#{$name}-only {
+                display: none !important;
+            }
+        }
+    }
+
+    @if $next-width != null {
+        @include bp.breakpoint($next-width) {
+            .show-for-#{$name}-only {
+                display: none !important;
+            }
+        }
+    }
+
+    // Hide only within this breakpoint's range.
+    @include bp.breakpoint($name only) {
+        .hide-for-#{$name}-only {
+            display: none !important;
+        }
+    }
+}
+
+.show-for-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}

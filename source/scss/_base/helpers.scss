@@ -1,0 +1,108 @@
+@use "sass:map";
+@use "./" as *;
+
+.h-100 {
+	height: 100% !important;
+}
+.w-100 {
+	width: 100% !important;
+}
+.no-bullets,
+.menu,
+.sub-menu {
+	list-style: none;
+	margin: 0;
+}
+.bg-transparent {
+	background-color: transparent;
+}
+.bg-off-white {
+	background-color: $c-off-white;
+}
+.bg-burgundy {
+	background-color: $c-burgundy;
+}
+.bg-black {
+	background-color: $c-black;
+}
+.weight-600 {
+	font-weight: 600;
+}
+.font-header {
+	font-family: $font-family-header;
+}
+.font-body {
+	font-family: $font-family-body;
+}
+.text-center {
+	text-align: center;
+}
+.uppercase {
+	text-transform: uppercase;
+}
+.block {
+	display: block;
+}
+.inline-block {
+	display: inline-block;
+}
+.hide {
+	display: none;
+}
+.flex {
+	display: flex;
+}
+.relative {
+	position: relative;
+}
+.z-1 {
+	z-index: 1;
+}
+.line-height-1-5 {
+	line-height: 1.5;
+}
+.img-fill-cover {
+	width: 100%;
+	height: 100%;
+	object-fit: cover
+}
+
+// Base flex-direction utilities
+.flex-row {
+	flex-direction: row !important;
+}
+
+.flex-row-reverse {
+	flex-direction: row-reverse !important;
+}
+
+.flex-column {
+	flex-direction: column !important;
+}
+
+.flex-column-reverse {
+	flex-direction: column-reverse !important;
+}
+
+// Responsive flex-direction utilities
+@each $name, $width in $breakpoints {
+	@if $width != 0 {
+		@include breakpoint($name) {
+			.#{$name}-flex-row {
+				flex-direction: row !important;
+			}
+
+			.#{$name}-flex-row-reverse {
+				flex-direction: row-reverse !important;
+			}
+
+			.#{$name}-flex-column {
+				flex-direction: column !important;
+			}
+
+			.#{$name}-flex-column-reverse {
+				flex-direction: column-reverse !important;
+			}
+		}
+	}
+}
