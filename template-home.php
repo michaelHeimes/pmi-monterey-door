@@ -9,9 +9,6 @@
 
 get_header();
 $fields = get_fields();
-// hero
-$slider_transition_delay = $fields['hero_slider_transition_delay'] ?? null;
-$slides = $fields['hero_slides'] ?? null;
 // intro
 $intro_image = $fields['intro_image'] ?? null;
 $intro_image2 = $fields['intro_image2'] ?? null;
@@ -35,9 +32,11 @@ $why_cta = $fields['why_cta'] ?? null;
 
 		<main id="primary" class="site-main">
 			<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
-				<?php if( $slides ) {
-					get_template_part('template-parts/section', 'home-hero-slider');
-				};?>
+				<?php get_template_part('template-parts/section', 'hero-slider',
+					array(
+						'style' => 'style-home-hero-slider',
+					)
+				);?>
 				<?php if( $intro_image || $intro_heading || $intro_copy || $intro_ctas ):?>
 					<section class="intro">
 						<div class="grid-container fluid">
@@ -110,15 +109,10 @@ $why_cta = $fields['why_cta'] ?? null;
 														<div class="swiper-pagination"></div>
 													</div>
 													<button class="swiper-btn swiper-button-prev" aria-label="Previous slide">
-														<svg class="drop-3-6" xmlns="http://www.w3.org/2000/svg" width="40.788" height="73.167" viewBox="0 0 40.788 73.167">
-														<path id="Path_32" data-name="Path 32" d="M36.583,73.167,0,36.583,36.583,0l4.2,4.2L8.41,36.583,40.788,68.962l-4.2,4.2h0Z" fill="currentColor"/>
-														</svg>
+														<svg class="drop-3-6" xmlns="http://www.w3.org/2000/svg" width="40.788" height="73.167" viewBox="0 0 40.788 73.167"><path data-name="Path 32" d="M36.583 73.167 0 36.583 36.583 0l4.2 4.2L8.41 36.583l32.378 32.379-4.2 4.2Z" fill="#fff"/></svg>
 													</button>
-													
 													<button class="swiper-btn swiper-button-next" aria-label="Next slide">
-														<svg class="drop-3-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40.79 73.171" aria-hidden="true" focusable="false">
-															<path d="M36.585,73.171,0,36.585,36.585,0l4.2,4.205L8.41,36.585l32.38,32.38-4.2,4.2Z" transform="translate(40.79 73.171) rotate(180)" fill="currentColor"/>
-														</svg>
+														<svg class="drop-3-6" xmlns="http://www.w3.org/2000/svg" width="40.79" height="73.171" viewBox="0 0 40.79 73.171"><path data-name="Path 31" d="M4.205 0 40.79 36.586 4.205 73.171l-4.2-4.205 32.375-32.38L0 4.206l4.2-4.2Z" fill="#fff"/></svg>
 													</button>
 												</div>
 											</div>

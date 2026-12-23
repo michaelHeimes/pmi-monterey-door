@@ -254,13 +254,13 @@ header.site-header {
 								transition: color .25s ease;
 								&:hover,
 								&:focus {
-									color: $c-heading-gray;
+									color: $c-text-gray;
 								}
 								
 							}
 							&.current-menu-item {
 								a {
-									color: $c-heading-gray;
+									color: $c-text-gray;
 								}
 							}
 						}

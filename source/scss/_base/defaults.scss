@@ -25,7 +25,7 @@ body {
 	font-weight: normal;
 	font-size: 1.125rem;
 	line-height: 1.666;
-	color: $c-heading-gray;
+	color: $c-text-gray;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 }
@@ -67,4 +67,10 @@ p {
 main {
 	overflow-x: clip;
 	min-height: 100dvh;
+}
+.swiper-button-prev,
+.swiper-button-next {
+	--swiper-navigation-top-offset: 50%;
+	--swiper-navigation-size: auto;
+	transform: translateY(-50%);
 }

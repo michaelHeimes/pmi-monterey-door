@@ -256,10 +256,10 @@
                         "id": ""
                     },
                     "choices": {
-                        "light": "Light",
-                        "dark": "Dark"
+                        "dark": "Dark",
+                        "light": "Light"
                     },
-                    "default_value": "span",
+                    "default_value": "dark",
                     "return_format": "value",
                     "multiple": 0,
                     "allow_null": 0,
@@ -354,5 +354,5 @@
     "display_title": "",
     "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1797883334
+    "modified": 1797994316
 }

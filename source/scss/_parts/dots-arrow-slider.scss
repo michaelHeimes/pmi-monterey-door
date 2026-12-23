@@ -48,11 +48,10 @@
 	background: transparent;
 	color: $c-off-white;
 }
-
-.swiper-button-prev {
-	left: 3%;
-}
-
+.swiper-button-prev,
 .swiper-button-next {
-	right: 3%;
+	--swiper-navigation-sides-offset: 3%;	
 }
+
+
+

@@ -4,9 +4,9 @@
 import 'what-input';
 import { initNavigation } from './modules/navigation.js';
 import { initOffcanvas } from './modules/offcanvas.js';
-import { initHomeHeroSlider } from './modules/home-hero-slider.js';
+import { initHeroSlider } from './modules/hero-slider.js';
 import { initLogoTicker } from './modules/logo-ticker.js';
-import emptyParentLinks from './modules/empty-parent-links.js';
+// import emptyParentLinks from './modules/empty-parent-links.js';
 import hasScrolled from './modules/has-scrolled.js';
 import headerHeight from './modules/header-height.js';
 import { initDotsArrowSlider } from './modules/dots-arrow-slider.js';
@@ -28,8 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
         
     initOffcanvas();
     initNavigation();
-    initHomeHeroSlider();
-    emptyParentLinks();
+    initHeroSlider();
+    // emptyParentLinks();
     hasScrolled();
     headerHeight();
     initDotsArrowSlider();

@@ -1,10 +1,11 @@
 <?php
+$style = $args['style'];
 $slider_transition_delay = get_field('hero_slider_transition_delay') ?? null;
 $slides = get_field('hero_slides') ?? null;
 ?>
 
 <?php if( $slides ):?>
-	<header class="entry-header page-banner hero-banner style-home-hero-slider style-full-width-hero-slider position-relative">
+	<header class="entry-header page-banner hero-banner position-relative <?=esc_html( $style );?>">
 		<?php if( !empty( $slides ) ):?>
 			<div class="hero-slider" data-delay="<?= esc_attr( $slider_transition_delay );?>">
 				<div class="swiper-wrapper">
@@ -13,7 +14,7 @@ $slides = get_field('hero_slides') ?? null;
 						$poster_url = '';
 						$title = $slide['title'] ?? null;
 						$title_tag = $slide['title_tag'] ?: 'span';
-						$title_color = $slide['title_color'] ?: 'light';
+						$title_color = $slide['title_color'] ?: 'dark';
 						$ctas = $slide['cta_links'] ?? null;
 						$button_link = $slide['button_link'] ?? null;
 						$button_link2 = $slide['button_link'] ?? null;
@@ -53,10 +54,22 @@ $slides = get_field('hero_slides') ?? null;
 								<?php endif;?>
 							</div>
 							<div class="grid-container fluid grid-x align-bottom">
-								<div class="w-100 content">
+								<div class="w-100 content
+									<?php if($style == 'style-default-hero-slider'):?>
+										grid-x align-middle align-center
+									<?php endif;?>
+								">
 									<?php if( $title || $ctas ):?>
-										<div class="grid-x flex-column">
-											<div>
+										<div class="grid-x flex-column 
+											<?php if($style == 'style-default-hero-slider'):?>
+												align-middle align-center
+											<?php endif;?>
+										">
+											<div
+												<?php if($style == 'style-default-hero-slider'):?>
+													class="text-center cell small-12 tablet-10 large-8"
+												<?php endif;?>
+											>
 												<?php echo '<' . esc_attr($title_tag) . '>';?>
 													<span class="h1 color-<?=esc_html($title_color);?>">
 														<?=wp_kses_post( $title );?>
@@ -77,6 +90,14 @@ $slides = get_field('hero_slides') ?? null;
 						</div>
 					<?php $i++; endforeach; endif;?>
 				</div>
+				<?php if($style == 'style-default-hero-slider'):?>
+					<button class="swiper-btn swiper-button-prev" aria-label="Previous slide">
+						<svg class="drop-3-6" xmlns="http://www.w3.org/2000/svg" width="40.788" height="73.167" viewBox="0 0 40.788 73.167"><path data-name="Path 32" d="M36.583 73.167 0 36.583 36.583 0l4.2 4.2L8.41 36.583l32.378 32.379-4.2 4.2Z" fill="#fff"/></svg>
+					</button>
+					<button class="swiper-btn swiper-button-next" aria-label="Next slide">
+						<svg class="drop-3-6" xmlns="http://www.w3.org/2000/svg" width="40.79" height="73.171" viewBox="0 0 40.79 73.171"><path data-name="Path 31" d="M4.205 0 40.79 36.586 4.205 73.171l-4.2-4.205 32.375-32.38L0 4.206l4.2-4.2Z" fill="#fff"/></svg>
+					</button>
+				<?php endif;?>
 			</div>
 		<?php endif;?>
 	</header><!-- .entry-header -->

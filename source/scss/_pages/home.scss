@@ -1,14 +1,16 @@
 @use "../_base" as *;
 
 .page-template-template-home {
-	.grid-container.full {
-		max-width: 1600px;
-	}
-	.grid-container.fluid {
-		max-width: 1400px;
-	}
-	.grid-container:not(.full):not(.fluid) {
-		max-width: 1250px;
+	.content {
+		.grid-container.full {
+			max-width: 1600px;
+		}
+		.grid-container.fluid {
+			max-width: 1400px;
+		}
+		.grid-container:not(.full):not(.fluid) {
+			max-width: 1250px;
+		}	
 	}
 	.intro .header-copy,
 	.alt-row .copy-cta,
@@ -91,6 +93,11 @@
 			}
 			a.cta {
 				margin-top: rem-calc(32);
+			}
+			.swiper-button-prev,
+			.swiper-button-next {
+				--swiper-navigation-size: auto;
+				width: rem-calc(32);
 			}
 			&.flush-left {
 				@include breakpoint(tablet) {

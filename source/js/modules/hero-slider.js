@@ -2,7 +2,7 @@
 import Swiper from 'swiper';
 import { Autoplay, EffectFade, Navigation, Pagination } from 'swiper/modules';
 
-export function initHomeHeroSlider() {
+export function initHeroSlider() {
 	const bannerSlider = document.querySelector('.page-banner .hero-slider');
 
 	if (!bannerSlider) {

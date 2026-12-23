@@ -1,0 +1,21 @@
+{
+	"apiVersion": 3,
+	"name": "acf/button-group",
+	"title": "Button Group",
+	"description": "A group of repeating buttons.",
+	"category": "design",
+	"icon": "images-alt2",
+	"keywords": ["custom", "block", "button", "buttons", "group", "pmi"],
+	"style": "file:./dist/style.min.css",
+	"viewScript": "file:./dist/script.min.js",
+	"acf": {
+		"blockVersion": 3,
+		"mode": "preview",
+		"renderTemplate": "render.php"
+	},
+	"supports": {
+		"anchor": true,
+		"align": false,
+		"html": false
+	}
+}
