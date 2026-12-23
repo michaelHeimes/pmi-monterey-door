@@ -1,18 +1,26 @@
 @use "../_base" as *;
 
 .button {
+	display: inline-block;
 	border: 1px solid $c-burgundy;
 	padding: 0.6672em 1.326em;
+	&.color-white {
+		border-color: $c-off-white;
+	}
 }
 a.cta {
 	line-height: 1.2777;
 	font-weight: 600;
 	font-family: $font-family-header;
 	color: $c-burgundy;
-	&.button:not(.bg-transparent) {
-		background-color: $c-off-white;
+	&.color-white {
+		color: $c-off-white;
+	}
+	&.button:not(.bg-transparent):not(.bg-off-white):not(.color-white) {
+		background-color: $c-bg-white;
 	}
 	&:not(.button) {
+		background: transparent;
 		span {
 			text-decoration: underline;
 			text-decoration-thickness: 1px;

@@ -9,7 +9,6 @@ $breakpoints: (
     tablet: 900px,
     large: 1024px,
     xlarge: 1200px,
-    xxlarge: 1440px
 ) !default;
 
 @function breakpoint-width($name) {
@@ -33,9 +32,12 @@ $breakpoints: (
 // Accepts: medium, medium up, medium down, medium only, 900px.
 // 'medium down' includes medium: below the next (large) breakpoint.
 @mixin breakpoint($query) {
-    $parts: if(meta.type-of($query) == 'list', $query, ($query,));
+    $parts: ($query,);
+    @if meta.type-of($query) == 'list' {
+        $parts: $query;
+    }
     $name: list.nth($parts, 1);
-    $direction: if(list.length($parts) > 1, list.nth($parts, 2), up);
+    $direction: if(sass(list.length($parts) > 1): list.nth($parts, 2); else: up);
     $min: breakpoint-width($name);
 
     @if $direction == up {

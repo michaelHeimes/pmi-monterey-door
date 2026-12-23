@@ -1,14 +1,7 @@
 @use "sass:math";
 @use "breakpoints" as bp;
+@use "variables" as *;
 
-// Lightweight Foundation XY Grid-inspired layout for Underscores.
-// Standalone: no Foundation dependency, mixins, JavaScript, or other helpers.
-// Uses Flexbox to preserve Foundation's .grid-x / .cell sizing behavior.
-
-$grid-columns: 12 !default;
-$grid-container-width: 1126px !default;
-$grid-gutter-small: 32px !default;
-$grid-gutter-medium: 32px !default;
 
 // Widths are border-box so padding gutters never increase column width.
 .grid-container,
@@ -25,7 +18,7 @@ $grid-gutter-medium: 32px !default;
     padding-inline: $grid-gutter-small * .5;
 
     @media (min-width: 640px) {
-        padding-inline: 34px;
+        padding-inline: 32px;
     }
 
     &.fluid {
@@ -148,17 +141,17 @@ $grid-gutter-medium: 32px !default;
         @for $i from 1 through $grid-columns {
             .grid-x > .cell.#{$name}-#{$i} {
                 flex: 0 0 auto;
-                width: percentage(math.div($i, $grid-columns));
+                width: math.percentage(math.div($i, $grid-columns));
             }
 
             .grid-x.grid-margin-x > .cell.#{$name}-#{$i} {
-                width: calc(#{percentage(math.div($i, $grid-columns))} - var(--grid-gutter-x));
+                width: calc(#{math.percentage(math.div($i, $grid-columns))} - var(--grid-gutter-x));
             }
         }
 
         @for $i from 0 through ($grid-columns - 1) {
             .grid-x > .cell.#{$name}-offset-#{$i} {
-                margin-left: percentage(math.div($i, $grid-columns));
+                margin-left: math.percentage(math.div($i, $grid-columns));
             }
         }
     } @else {
@@ -166,11 +159,11 @@ $grid-gutter-medium: 32px !default;
             @for $i from 1 through $grid-columns {
                 .grid-x > .cell.#{$name}-#{$i} {
                     flex: 0 0 auto;
-                    width: percentage(math.div($i, $grid-columns));
+                    width: math.percentage(math.div($i, $grid-columns));
                 }
 
                 .grid-x.grid-margin-x > .cell.#{$name}-#{$i} {
-                    width: calc(#{percentage(math.div($i, $grid-columns))} - var(--grid-gutter-x));
+                    width: calc(#{math.percentage(math.div($i, $grid-columns))} - var(--grid-gutter-x));
                 }
             }
 
@@ -192,7 +185,7 @@ $grid-gutter-medium: 32px !default;
 
             @for $i from 0 through ($grid-columns - 1) {
                 .grid-x > .cell.#{$name}-offset-#{$i} {
-                    margin-left: percentage(math.div($i, $grid-columns));
+                    margin-left: math.percentage(math.div($i, $grid-columns));
                 }
             }
         }

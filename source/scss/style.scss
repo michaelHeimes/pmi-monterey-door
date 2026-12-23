@@ -15,9 +15,15 @@
 @use "_base/header";
 @use "_base/footer";
 @use "_base/offcanvas";
+@use "_base/flush-rows";
 
 // parts
 @use "_parts/button";
+@use "_parts/dots-arrow-slider";
 
 // sections
 @use "_sections/banner-slider";
+@use "_sections/logo-ticker";
+
+// pages
+@use "_pages/home";

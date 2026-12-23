@@ -32,20 +32,15 @@ export const clean = () => rimraf(paths.dist);
  * Optimized Styles Task
  */
 export function styles() {
-  return gulp.src(paths.scss.src, { sourcemaps: !isProd })
-    .pipe(sass({
-      includePaths: [
-        'node_modules', 
-        'node_modules/foundation-sites/scss',
-        'node_modules/motion-ui'
-      ],
-      // 'expanded' is much faster for development than 'compressed'
-      outputStyle: isProd ? 'compressed' : 'expanded' 
-    }).on('error', sass.logError))
-    .pipe(postcss([autoprefixer()]))
-    .pipe(rename(`bundle.${pkg.version}.min.css`))
-    .pipe(gulp.dest(paths.scss.dest, { sourcemaps: '.' }))
-    .pipe(server.stream());
+    return gulp.src(paths.scss.src, { sourcemaps: !isProd })
+        .pipe(sass({
+            loadPaths: ['node_modules'],
+            style: isProd ? 'compressed' : 'expanded'
+        }).on('error', sass.logError))
+        .pipe(postcss([autoprefixer()]))
+        .pipe(rename(`bundle.${pkg.version}.min.css`))
+        .pipe(gulp.dest(paths.scss.dest, { sourcemaps: '.' }))
+        .pipe(server.stream());
 }
 
 export function scripts() {

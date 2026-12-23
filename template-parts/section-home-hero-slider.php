@@ -24,7 +24,7 @@ $slides = get_field('hero_slides') ?? null;
 					?>
 						<div class="swiper-slide has-bg">
 							<div class="bg<?php if( $side_images && is_array($side_images) ) { echo ' has-side-images grid-x';};?>">
-								<div class="cell w-100 small-12 large-auto">
+								<div class="cell w-100 h-100 small-12 large-auto">
 									<?php if( $type == 'image' && !empty( $slide['image'] ) ) {
 										echo '<div class="img-wrap has-object-fit">';
 										echo wp_get_attachment_image(  $slide['image']['id'], 'full', false, [ 'class' => 'img-fill-cover' ] );
@@ -41,7 +41,7 @@ $slides = get_field('hero_slides') ?? null;
 									<?php endif;?>
 								</div>
 								<?php if( $side_images && is_array($side_images) ):?>
-									<div class="cell shrink side-images grid-x flex-column show-for-tablet count-<?=esc_html( count($side_images) );?>">
+									<div class="cell shrink side-images h-100 grid-x flex-column show-for-tablet count-<?=esc_html( count($side_images) );?>">
 										<?php foreach($side_images as $side_image):
 											$image = $side_image['image'] ?? null;
 										?>
@@ -66,7 +66,7 @@ $slides = get_field('hero_slides') ?? null;
 											<?php get_template_part('template-parts/part', 'ctas', 
 												array(
 													'classes' => '', 
-													'btn-classes' => '',
+													'btn-classes' => 'bg-off-white',
 													'ctas' => $ctas, 
 												)
 											);?>											

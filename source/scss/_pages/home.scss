@@ -1,0 +1,223 @@
+@use "../_base" as *;
+
+.page-template-template-home {
+	.grid-container.full {
+		max-width: 1600px;
+	}
+	.grid-container.fluid {
+		max-width: 1400px;
+	}
+	.grid-container:not(.full):not(.fluid) {
+		max-width: 1250px;
+	}
+	.intro .header-copy,
+	.alt-row .copy-cta,
+	.why .copy {
+		.inner {
+			padding: clamp_calc(56,80) clamp_calc(21,30) clamp_calc(56,80) clamp_calc(42,60);
+			&:before,
+			&:after {
+				content: '';
+				display: block;
+				position: absolute;
+				background-color: #E8E0D3;
+			}
+		}
+	}
+	
+	.intro {
+		padding-top: rem-calc(62);
+		margin-bottom: clamp_calc(75.6, 108);
+		h1,
+		.h1 {
+			margin-bottom: .4em;
+		}
+		@include breakpoint(tablet) {
+			.tablet-7 {
+				width: 62.8%;
+			}	
+		}
+		.flush-img {
+			padding-bottom: 35px;
+			gap: 28px;
+			&:before {
+				content: '';
+				display: block;
+				position: absolute;
+				top: 35px;
+				left: 0;
+				height: calc(100% - 42px);
+				width: 100%;
+				background-color: #C3C3C3;
+			}
+		}
+		.inner {
+			&:before {
+				left: 0;
+				bottom: 0;
+				height: 80%;
+				width: 3px;
+			}
+			&:after {
+				left: 0;
+				bottom: 0;
+				width: 50%;
+				height: 3px;
+			}
+		}
+		.ctas {
+			margin-top: clamp_calc(63,90);
+		}
+	}
+	
+	.alternating-rows {
+		.alt-row {
+			margin-bottom: clamp_calc(39.2,56);
+			.gray-drop {
+				padding-bottom: 26px;
+				&:before {
+					content: '';
+					display: block;
+					position: absolute;
+					top: 15px;
+					left: 0;
+					height: calc(100% - 14px);
+					width: 100%;
+					background-color: #C3C3C3;
+				}
+			}
+			h2 {
+				margin-bottom: .2em;
+			}
+			a.cta {
+				margin-top: rem-calc(32);
+			}
+			&.flush-left {
+				@include breakpoint(tablet) {
+					padding-right: 5%;
+				}
+				.copy-cta .inner {
+					padding: clamp_calc(56,80) clamp_calc(42,60) clamp_calc(56,80) clamp_calc(21,30);
+					&:before {
+						right: 0;
+						bottom: 0;
+						height: 80%;
+						width: 3px;
+					}
+					&:after {
+						right: 0;
+						bottom: 0;
+						width: 55%;
+						height: 3px;
+					}
+				}
+			}
+			&.flush-right {
+				@include breakpoint(tablet) {
+					padding-left: 5%;
+				}
+				.copy-cta .inner {
+					&:before {
+						left: 0;
+						bottom: 0;
+						height: 90%;
+						width: 3px;
+					}
+					&:after {
+						left: 0;
+						bottom: 0;
+						width: 55%;
+						height: 3px;
+					}
+				}
+			}
+		}
+	}	
+	
+	.styles-ctas {
+		border-bottom: 4px solid $c-text-dark-gray;	
+		.section-header {
+			padding: clamp_calc(26.25,37.5px) 0;
+		}
+		.ctas-wrapper {
+			.cell {
+				.inner {
+					padding: 40% 10% 14%;
+				}
+				&:last-child:nth-child(odd) {
+					width: 100%;
+				
+					.inner {
+						padding: 20% 10% 5%;
+
+					}
+				}
+				@include breakpoint(medium) {
+					flex: 1;
+				}
+				a.button {
+					border-color: $c-off-white;
+				}
+				@include breakpoint(medium down) {
+					&:first-child:not(:only-child) {
+						border-bottom: 2px solid $c-text-dark-gray;	
+					}
+					&:last-child {
+						border-bottom: 2px solid $c-text-dark-gray;	
+					}
+				}
+				@include breakpoint(medium) {
+					&:first-child:not(:only-child) {
+						border-right: 2px solid $c-text-dark-gray;	
+					}
+					&:last-child {
+						border-left: 2px solid $c-text-dark-gray;	
+					}
+				}
+			}
+		}
+	}
+	.why {
+		.img-wrap {
+			padding: 0;
+			@include breakpoint(medium) {
+				position: absolute;
+				top: 0;
+				left: 0;
+				right: 0;
+				bottom: 0;
+				width: 44vw;
+				img {
+					height: 100%;
+					width: 100%;
+					object-fit: cover;
+					object-position: center;
+				}
+			}
+		}
+		.copy {
+			padding-top: clamp_calc(42,60);
+			padding-bottom: clamp_calc(42,60);
+			h2 {
+				margin-bottom: .4em;
+			}
+			a.cta {
+				margin-top: rem-calc(32);
+			}
+			.inner {
+				&:before {
+					right: 0;
+					bottom: 0;
+					height: 80%;
+					width: 3px;
+				}
+				&:after {
+					right: 0;
+					bottom: 0;
+					width: 50%;
+					height: 3px;
+				}
+			}
+		}
+	}
+}

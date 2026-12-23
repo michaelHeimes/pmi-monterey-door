@@ -12,6 +12,7 @@ h5,
 .h5,
 h6,
 .h6 {
+	color: $c-heading-gray;
 	font-weight: 600;
 	text-transform: uppercase;
 	font-family: $font-family-header;
@@ -19,7 +20,8 @@ h6,
 
 h1,
 .h1 {
-	text-transform: none;
+	font-size: clamp_calc(32.2, 46);
+	line-height: 1.25;	
 }
 
 h2,
@@ -33,11 +35,14 @@ h2,
 	.p,
 	ul,
 	ol {
-		color: $c-text-light-gray;
+		color: $c-text-gray;
 		strong,
 		b {
 			font-weight: 400;
 			color: $c-burgundy;
+		}
+		&:not(:only-child):not(:last-child) {
+			margin-bottom: 1.5em;
 		}
 	}
 }

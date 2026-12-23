@@ -12,7 +12,6 @@
 	}
 	.footer-cta {
 		margin-top: -198px;
-		filter: drop-shadow(0px 3px 6px #000000);
 		margin-bottom: 62px;
 		padding: 46px;
 		max-width: 664px;
@@ -41,9 +40,10 @@
 		margin-bottom: 58px;
 	}
 	h3,
-	.menu-item-has-children > a {
+	.menu > li > a {
 		font-family: $font-family-header;
 		text-transform: uppercase;
+		color: $c-white;
 	}
 	.contact-col {
 		font-size: rem-calc(14);
@@ -65,8 +65,11 @@
 	}	
 	.menus {
 		color: $c-off-white;
-		a {
+		a:not(.color-white) {
 			color: $c-off-white;
+		}
+		.menu-item-has-children > a {
+			color: $c-white;
 		}
 	}
 }

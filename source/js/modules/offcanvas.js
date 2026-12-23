@@ -132,7 +132,7 @@ export function initOffcanvas() {
 	
 		toggle.innerHTML = `
 			<span class="submenu-chevron" aria-hidden="true">
-				&#8964;
+				<svg xmlns="http://www.w3.org/2000/svg" width="29.156" height="18.004" viewBox="0 0 29.156 18.004"><path d="M25.73 0 14.578 11.128 3.426 0 0 3.426 14.578 18 29.156 3.426Z" fill="currentColor"/></svg>
 			</span>
 		`;
 	

@@ -8,7 +8,7 @@
 header.site-header {
 	position: relative;
 	z-index: 99999;
-	background-color: $c-off-white;
+	background-color: $c-bg-white;
 	a {
 		color: $c-burgundy;
 	}
@@ -97,9 +97,9 @@ header.site-header {
 			background-color: $c-burgundy;
 			color: $c-off-white;
 			a {
-				color: $c-off-white;
+				color: $c-bg-white;
 				&.button {
-					border-color: $c-off-white;
+					border-color: $c-bg-white;
 				}
 			}
 			@include breakpoint(medium) {
@@ -112,9 +112,12 @@ header.site-header {
 			transition: transform .5s ease;
 			.logo {
 				max-width: 150px;
-				@include breakpoint(xxlarge) {
+				@include breakpoint(large) {
 					max-width: 180px;
 				}
+			}
+			.menu-toggle span span {
+				background-color: $c-bg-white;
 			}
 		}
 		&.load {
@@ -132,11 +135,14 @@ header.site-header {
 		.main-nav {
 			align-items: center;
 			font-family: $font-family-header;
-			gap: clamp_calc(28, 40);
+			gap: 26px;
 			padding: rem-calc(23) 0;
 			display: none;
 			@include breakpoint(large) {
 				display: flex;
+			}
+			@include breakpoint(xlarge) {
+				gap: clamp_calc(28, 40);
 			}
 			a {
 				color: #D8B9B4;
@@ -153,7 +159,7 @@ header.site-header {
 			> li {	
 				&.current-menu-item {
 					> a {
-						color: $c-off-white;
+						color: $c-bg-white;
 					}
 				}
 					
@@ -236,7 +242,6 @@ header.site-header {
 					
 					ul.submenu {
 						border-radius: 0 20px 0 20px;
-						filter: drop-shadow(0px 3px 6px get-color(primary));
 						li {
 							span {
 								display: block;
@@ -249,13 +254,13 @@ header.site-header {
 								transition: color .25s ease;
 								&:hover,
 								&:focus {
-									color: $c-text-gray;
+									color: $c-heading-gray;
 								}
 								
 							}
 							&.current-menu-item {
 								a {
-									color: $c-text-gray;
+									color: $c-heading-gray;
 								}
 							}
 						}
@@ -303,27 +308,34 @@ header.site-header {
 	width: 40px;
 	height: 40px;
 	position: relative;
+	background: transparent;
+	margin-left: 40px;
 	span {
 		position: absolute;
+		top: 0;
 		left: 0;
 		right: 0;
 		width: 40px;
-		height: 8px;
-		background-color: $c-burgundy;
-		transition: all .3s ease;
+		height: 40px;
 		
-		&:nth-child(1) {
-			top: 0;
+		span {
+			width: 40px;
+			height: 6px;
+			background-color: $c-burgundy;
+			transition: all .3s ease;
+			&:nth-child(1) {
+				top: 2px;
+			}
+			
+			&:nth-child(2) {
+				top: 16px;
+			}
+			
+			&:nth-child(3) {
+				top: 30px;
+			}	
 		}
-
-		&:nth-child(2) {
-			top: 16px;
-		}
-		
-		&:nth-child(3) {
-			top: 32px;
-		}
-							
+	
 	}
 	
 	&.close {

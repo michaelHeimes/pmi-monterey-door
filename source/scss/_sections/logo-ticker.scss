@@ -1,0 +1,22 @@
+.logo-ticker {
+	overflow: hidden;
+	padding-top: 40px;
+	padding-bottom: 40px;
+	.swiper-wrapper {
+		transition-timing-function: linear !important;
+		align-items: center;
+		height: 41px;
+	}
+
+	.swiper-slide {
+		width: auto;
+		flex-shrink: 0;
+		display: flex;
+		img {
+			display: block;
+			width: auto;
+			object-fit: contain;
+			max-height: 100%;
+		}
+	}
+}

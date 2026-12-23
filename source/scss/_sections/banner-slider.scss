@@ -3,7 +3,7 @@
 .page-banner {
 	position: relative;
 	overflow: hidden;
-	border-botom: 6ps solid $c-text-black;
+	border-botom: 6px solid $c-text-dark-gray;
 	.bg {
 		position: absolute;
 		top: 0;
@@ -18,12 +18,16 @@
 	h1,
 	.h1 {
 		color: $c-white;
+		text-transform: none;
 	}
 	.hero-slider {
 		opacity: 0;
 		transition: opacity .3s ease .1s;
 		.swiper-wrapper {
 			min-height: calc(90.133vh - var(--header-height));
+			@media (min-width: $global-width){
+				min-height: 45.6878vw;
+			}
 		}
 		.swiper-slide {
 			display: flex;
@@ -46,48 +50,28 @@
 				transform: translate(0, -10rem);	
 			}
 		}
-		.swiper-pagination {
-			position: static;
-			.swiper-pagination-bullet {
-				opacity: 1;
-				width: 16px;
-				height: 16px;
-				background: transparent;
-				border: 2px solid $c-white;
-				border-radius: 0 6px 0 6px;
-				margin: 11px;
-				transition: background-color .25s ease;
-				&:not(.swiper-pagination-bullet-active):hover,
-				&:not(.swiper-pagination-bullet-active):focus {
-					background-color: $c-white;
-				}
-				&.swiper-pagination-bullet-active {
-					cursor: default;
-					border-color: $c-white;
-					background-color: $c-white;
-					filter: drop-shadow(1px 1px 11px $c-white);
-				}
-			}
-		}
 	}
 	&.style-full-width-hero-slider {
 		.bg {
 			&.has-side-images {
 				.img-wrap,
 				.video-wrap {
-					border-right: 6px solid $c-text-black;
+					border-right: 6px solid $c-text-dark-gray;
 				}
 				.side-images {
-					width: 34.4377%;
+					width: 34.131%;
 					> * {
 						flex: 1;
 					}
 					&.count-2 {
+						> * {
+							height: 50%;
+						}
 						> *:nth-child(1) {
-							border-bottom: 3px solid $c-text-black;
+							border-bottom: 3px solid $c-text-dark-gray;
 						}
 						> *:nth-child(2) {
-							border-top: 3px solid $c-text-black;
+							border-top: 3px solid $c-text-dark-gray;
 						}
 					}
 				}
@@ -115,7 +99,7 @@
 				color: $c-off-white;
 			}
 			&.color-dark {
-				color: $c-text-black;
+				color: $c-text-dark-gray;
 			}
 		}
 	}
@@ -220,13 +204,4 @@
 		height: 100%;
 	}
 
-}
-
-body:not(.home) .page-banner .hero-slider .swiper-wrapper {
-	min-height: 42.067vw;
-}
-body:not(.home) .page-banner.style-quote-slider .swiper-wrapper {
-	@media (min-width: 1550px) {
-		min-height: 652px;
-	}
 }

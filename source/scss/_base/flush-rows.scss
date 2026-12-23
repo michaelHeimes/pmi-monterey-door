@@ -1,0 +1,41 @@
+@use "../_base" as *;
+
+.flush-row {
+	// --container-width: #{$grid-container-width};
+	--container-width: 1250px;
+	--max-bleed-width: #{$global-width};
+	
+	--grid-gutter: #{$grid-gutter-small};
+	
+	@include breakpoint(medium) {
+		--grid-gutter: #{$grid-gutter-medium};
+	}
+	
+	--bleed-width: calc(
+		max(
+			0px,
+			(min(100vw, var(--max-bleed-width)) - var(--container-width)) / 2
+		) + var(--grid-gutter)
+	);
+	
+	> .cell {
+		min-width: 0;
+	}
+	
+	@include breakpoint(tablet) {
+		&.flush-left {
+			.flush-part {
+				margin-left: calc(-1 * var(--bleed-width));
+				padding-right: 26px;
+			}
+		}
+	
+		&.flush-right {
+			.flush-part {
+				margin-right: calc(-1 * var(--bleed-width));
+				padding-left: 26px;
+			}
+		}
+	}
+	
+}

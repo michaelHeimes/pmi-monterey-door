@@ -56,10 +56,10 @@ export function initHomeHeroSlider() {
 		speed: 500,
 		spaceBetween: 0,
 		effect: 'fade',
-		autoplay: {
-			delay: delay * 1000,
-			disableOnInteraction: false
-		},
+		// autoplay: {
+		// 	delay: delay * 1000,
+		// 	disableOnInteraction: false
+		// },
 		// pagination: {
 		// 	el: bannerSlider.querySelector('.swiper-pagination'),
 		// 	clickable: true

@@ -38,7 +38,7 @@ $menu_items = wp_get_nav_menu_items('Header: Main Navigation');
 			</div>
 			<div class="top-bar-right cell auto">
 				<div class="grid-x align-right">
-					<div class="cell shrink">
+					<div class="cell shrink grid-x align-middle">
 						<?php get_template_part('template-parts/part', 'ctas', 
 							array(
 								'classes' => 'show-for-tablet', 
@@ -46,7 +46,7 @@ $menu_items = wp_get_nav_menu_items('Header: Main Navigation');
 								'ctas' => $header_ctas, 
 							)
 						);?>
-						<ul class="menu cell shrink hide-for-xlarge">
+						<ul class="menu cell shrink hide-for-large">
 							<!-- <li><button class="menu-icon" type="button" data-toggle="off-canvas"></button></li> -->
 							<li>
 								<button
@@ -120,9 +120,9 @@ $menu_items = wp_get_nav_menu_items('Header: Main Navigation');
 			</div>
 			<div class="top-bar-right cell auto">
 				<div class="grid-x align-right">
-					<div class="cell shrink">
+					<div class="cell shrink grid-x align-middle">
 						<?php if( $header_ctas ): ?>
-							<ul class="header-ctas no-bullets cell shrink grid-x grid-padding-x menu align-middle show-for-tablet">
+							<ul class="header-ctas ctas no-bullets cell shrink grid-x grid-padding-x menu align-middle show-for-tablet">
 								<?php foreach($header_ctas as $pre_header_link):
 									$icon = $pre_header_link['icon'] ?? null;
 									$link = $pre_header_link['link'] ?? null;
@@ -144,7 +144,7 @@ $menu_items = wp_get_nav_menu_items('Header: Main Navigation');
 							</ul>
 						<?php endif;?>
 											
-						<ul class="menu cell shrink hide-for-xlarge">
+						<ul class="menu cell shrink hide-for-large">
 							<!-- <li><button class="menu-icon" type="button" data-toggle="off-canvas"></button></li> -->
 							<li>
 								<button
@@ -164,17 +164,6 @@ $menu_items = wp_get_nav_menu_items('Header: Main Navigation');
 							</li>
 						</ul>
 
-						
-							
-						<div class="show-for-large grid-x grid-padding-x align-middle">
-							<div class="cell auto">
-
-							</div>
-							<div class="cell shrink">
-								
-							</div>
-						</div>
-						
 					</div>
 				</div>
 			</div>

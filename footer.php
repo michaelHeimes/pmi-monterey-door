@@ -32,7 +32,7 @@
 					$ctas = $cta['cta_links'] ?? null;	
 				?>
 					<div class="grid-x grid-padding-x align-center">
-						<div class="cell small-12 text-center footer-cta bg-black relative z-1">
+						<div class="cell small-12 text-center footer-cta bg-black drop-3-6 relative z-1">
 							<?php if($title):?>
 								<h2>
 									<?=wp_kses_post($title);?>
@@ -79,8 +79,9 @@
 														$link_url = $map_link['url'];
 														$link_title = $map_link['title'];
 														$link_target = $map_link['target'] ? $map_link['target'] : '_self';	
-													?>
-														- <a href="<?php echo esc_url( $link_url ); ?>" target="<?php echo esc_attr( $link_target ); ?>">
+													?>	
+														<br>
+														<a class="color-white" href="<?php echo esc_url( $link_url ); ?>" target="<?php echo esc_attr( $link_target ); ?>">
 															<u><?php echo esc_html( $link_title ); ?></u>
 														</a>
 									
@@ -102,7 +103,7 @@
 														$label = $ll_link['label'] ?? null;
 														$link = $ll_link['link'] ?? null;
 													?>
-														<div>
+														<div class="color-white">
 															<?php if($label):?>
 																<?=esc_html($label);?>
 															<?php endif;?>
@@ -111,7 +112,7 @@
 																$link_title = $link['title'];
 																$link_target = $link['target'] ? $link['target'] : '_self';
 															?>
-																<a  href="<?php echo esc_url( $link_url ); ?>" target="<?php echo esc_attr( $link_target ); ?>">
+																<a  class="color-white" href="<?php echo esc_url( $link_url ); ?>" target="<?php echo esc_attr( $link_target ); ?>">
 																	<u><?php echo esc_html( $link_title ); ?></u>
 																</a>
 									

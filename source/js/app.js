@@ -5,6 +5,7 @@ import 'what-input';
 import { initNavigation } from './modules/navigation.js';
 import { initOffcanvas } from './modules/offcanvas.js';
 import { initHomeHeroSlider } from './modules/home-hero-slider.js';
+import { initLogoTicker } from './modules/logo-ticker.js';
 import emptyParentLinks from './modules/empty-parent-links.js';
 import hasScrolled from './modules/has-scrolled.js';
 import headerHeight from './modules/header-height.js';
@@ -32,4 +33,5 @@ document.addEventListener('DOMContentLoaded', () => {
     hasScrolled();
     headerHeight();
     initDotsArrowSlider();
+    initLogoTicker();
 });

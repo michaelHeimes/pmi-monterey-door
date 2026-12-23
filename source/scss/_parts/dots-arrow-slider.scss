@@ -1,0 +1,58 @@
+@use "../_base" as *;
+@use "./_base/helpers";
+
+.dots-arrow-slider {
+	.swiper-pagination {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 14px;
+		bottom: 12%;
+		.swiper-pagination-bullet {
+			margin: 0;
+			opacity: 1;
+			width: 14px;
+			height: 14px;
+			border-radius: 100%;
+			overflow: hidden;
+			background: transparent;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			@extend .drop-3-6;
+
+			&:before {
+				content: '';
+				display: inline-block;
+				width: 11px;
+				height: 11px;
+				background-color: $c-off-white;
+				border-radius: 100%;
+				overflow: hidden;
+				border: 0px solid $c-off-white;
+				transition: width .3s ease, height .3s ease, border-width .3s ease;
+			}
+			&.swiper-pagination-bullet-active:before,
+			&.swiper-pagination-bullet-active:hover:before {
+				width: 14px;
+				height: 14px;
+			}
+			&.swiper-pagination-bullet-active:before {
+				background: transparent;
+				border-width: 3px;
+			}
+		}
+	}
+}
+.swiper-btn {
+	background: transparent;
+	color: $c-off-white;
+}
+
+.swiper-button-prev {
+	left: 3%;
+}
+
+.swiper-button-next {
+	right: 3%;
+}

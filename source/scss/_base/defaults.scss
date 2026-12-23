@@ -20,12 +20,12 @@ html {
 body {
 	margin: 0;
 	padding: 0;
-	background: $c-off-white;
+	background: $c-bg-white;
 	font-family: $font-family-body;
 	font-weight: normal;
 	font-size: 1.125rem;
 	line-height: 1.666;
-	color: $c-text-gray;
+	color: $c-heading-gray;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 }

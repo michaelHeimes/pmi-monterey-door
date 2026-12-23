@@ -1,10 +1,11 @@
 <?php
 /** Mobile navigation. Include once, outside #masthead. */
+$header_ctas = get_field('header_ctas', 'options') ?? null;
 ?>
-<dialog id="mobile-offcanvas" class="mobile-offcanvas" aria-labelledby="mobile-offcanvas-title">
-	<div class="offcanvas-header">
-		<h2 id="mobile-offcanvas-title" class="offcanvas-title"><?php esc_html_e('Menu', 'trailhead'); ?></h2>
-		<button type="button" class="offcanvas-close" data-offcanvas-close aria-label="<?php esc_attr_e('Close menu', 'trailhead'); ?>">
+<dialog id="mobile-offcanvas" class="mobile-offcanvas bg-burgundy" aria-labelledby="mobile-offcanvas-title ">
+	<div class="offcanvas-header grid-x align-right">
+		<h2 id="mobile-offcanvas-title" class="offcanvas-title show-for-sr"><?php esc_html_e('Menu', 'trailhead'); ?></h2>
+		<button type="button" class="offcanvas-close color-off-white" data-offcanvas-close aria-label="<?php esc_attr_e('Close menu', 'trailhead'); ?>">
 			<span aria-hidden="true">&times;</span>
 		</button>
 	</div>
@@ -37,7 +38,12 @@
 	</nav>
 
 	<div class="offcanvas-actions">
-		<a href="tel:7176560513">717.656.0513</a>
-		<a class="button" href="<?php echo esc_url(get_permalink(35)); ?>">Request Quote</a>
+		<?php get_template_part('template-parts/part', 'ctas', 
+			array(
+				'classes' => ' flex-column', 
+				'btn-classes' => 'bg-transparent color-white',
+				'ctas' => $header_ctas, 
+			)
+		);?>
 	</div>
 </dialog>

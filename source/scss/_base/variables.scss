@@ -1,14 +1,23 @@
+// Layout
+$global-width: 1600px;
+$grid-columns: 12 !default;
+// $grid-container-width: 1126px !default;
+$grid-container-width: 1126px !default;
+$grid-gutter-small: 32px !default;
+$grid-gutter-medium: 32px !default;
+
 // Fonts
 $font-family-header: "Encode Sans Expanded", sans-serif;
 $font-family-body: "Archivo", sans-serif;
 
 // Colors 
 $c-white: #fff;
+$c-bg-white: #F4F1EC;
 $c-off-white: #F0EDD9;
 $c-burgundy: #582017;
-$c-text-light-gray: #707070;
+$c-heading-gray: #4B4B4B;
 $c-text-gray: #4B4B4B;
-$c-text-black: #2F2E2E;
+$c-text-dark-gray: #2F2E2E;
 $c-black: #141414;
 
 // Global
