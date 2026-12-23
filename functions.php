@@ -214,11 +214,10 @@ add_action('customize_preview_init', function() {
 */
 wp_enqueue_style(
 	'pmi-google-fonts',
-	'https://fonts.googleapis.com/css2?family=Archivo:ital,wght@400;700&family=Encode+Sans+Expanded:wght@600;&display=swap',
+	'https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,700;1,400;1,700&family=Encode+Sans+Expanded:wght@600&display=swap',
 	array(),
 	null
 );
-
 function trailhead_editor_styles() {
 
 	add_theme_support('editor-styles');

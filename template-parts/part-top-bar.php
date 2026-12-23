@@ -7,7 +7,7 @@ $menu_items = wp_get_nav_menu_items('Header: Main Navigation');
 ;?>
 <div class="top-bar fixed">
 	<div class="logo-ctas grid-container fluid">
-		<div class="inner grid-x grid-padding-x align-middle">
+		<div class="inner grid-x grid-padding-x align-middle align-justify">
 			<div class="top-bar-left cell shrink float-left grid-x align-middle">
 				<div class="site-branding show-for-sr">
 					<?php

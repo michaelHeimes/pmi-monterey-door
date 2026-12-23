@@ -80,7 +80,7 @@ header.site-header {
 			a {
 				display: block;
 				padding: 0;
-				max-width: 120px;
+				max-width: 180px;
 				@include breakpoint(medium) {
 					max-width: 320px;
 				}
@@ -93,7 +93,6 @@ header.site-header {
 			left: 0;
 			right: 0;
 			width: 100%;
-			padding: 0 calc($grid-gutter-small * .5);
 			background-color: $c-burgundy;
 			color: $c-off-white;
 			a {
@@ -102,18 +101,22 @@ header.site-header {
 					border-color: $c-bg-white;
 				}
 			}
-			@include breakpoint(medium) {
-				padding: 0 calc($grid-gutter-medium * .5);
-			}
 			.inner {
-				margin: 24px 0;
+				margin-top: 12px;
+				margin-bottom: 12px;
+				@include breakpoint(medium) {
+					margin-top: 24px;
+					margin-bottom: 24px;	
+				}
 			}
 			transform: translateY(-100%);
 			transition: transform .5s ease;
 			.logo {
-				max-width: 150px;
-				@include breakpoint(large) {
+				a {
 					max-width: 180px;
+					@include breakpoint(large) {
+						max-width: 180px;
+					}
 				}
 			}
 			.menu-toggle span span {
@@ -122,7 +125,10 @@ header.site-header {
 		}
 		&.load {
 			.inner {
-				padding: 32.44px 0;
+				padding: 22.44px 0;
+				@include breakpoint(medium) {
+					padding: 32.44px 0;	
+				}
 			}
 			.top-bar-left,
 			.top-bar-right {
